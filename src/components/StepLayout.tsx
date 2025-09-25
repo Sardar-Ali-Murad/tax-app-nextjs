@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { UrlObject } from "url";
 
 export function StepLayout({
   title,
@@ -8,7 +9,7 @@ export function StepLayout({
 }: {
   title: string;
   children: React.ReactNode;
-  backHref?: string;
+  backHref?: string | UrlObject;
   next?: React.ReactNode;
 }) {
   return (
@@ -17,8 +18,13 @@ export function StepLayout({
       <div className="mb-6">{children}</div>
       <div className="flex items-center justify-between">
         {backHref ? (
-          <Link href={backHref} className="text-sm text-gray-600 hover:text-gray-900">Back</Link>
-        ) : <span />}
+          <Link href={backHref as any} className="text-sm text-gray-600 hover:text-gray-900">
+            Back
+          </Link>
+
+        ) : (
+          <span />
+        )}
         {next}
       </div>
     </div>
